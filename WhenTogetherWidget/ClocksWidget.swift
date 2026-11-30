@@ -22,6 +22,7 @@ struct ClocksWidgetView: View {
 
     var body: some View {
         content
+            .fontDesign(.rounded)
             .widgetURL(URL(string: "whentogether://now"))
             .containerBackground(for: .widget) {
                 switch family {
@@ -133,6 +134,9 @@ struct ClockRow: View {
                 .foregroundStyle(renderingMode == .fullColor ? Palette.color(for: status) : Color.primary)
                 .widgetAccentable()
                 .frame(width: compact ? 12 : 16)
+            if !compact, let flag = CountryFlag.emoji(for: place.countryCode) {
+                Text(verbatim: flag).font(.system(size: 18))
+            }
             VStack(alignment: .leading, spacing: 0) {
                 Text(place.name)
                     .font(compact ? .caption.weight(.semibold) : .subheadline.weight(.semibold))

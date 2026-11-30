@@ -10,7 +10,7 @@
 	</array>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
-		<string>iCloud.app.whentogether</string>
+		<string>iCloud.com.skoua.whentogether</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
@@ -18,7 +18,7 @@
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.whentogether</string>
+		<string>group.com.skoua.whentogether</string>
 	</array>
 </dict>
 </plist>

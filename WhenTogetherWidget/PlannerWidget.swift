@@ -31,6 +31,7 @@ struct PlannerWidgetView: View {
                 planner
             }
         }
+        .fontDesign(.rounded)
         .containerBackground(for: .widget) { WidgetBackground() }
     }
 

@@ -351,6 +351,16 @@
         }
       }
     },
+    "Everyone's free!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout le monde est dispo !"
+          }
+        }
+      }
+    },
     "Free version: %lld/%lld places used.": {
       "localizations": {
         "fr": {

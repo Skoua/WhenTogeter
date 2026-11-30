@@ -29,13 +29,12 @@ struct PlaceHeader: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .center, spacing: 10) {
+            avatar
+                .allowsHitTesting(false)
+
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    Image(systemName: Palette.symbol(for: status))
-                        .font(.caption)
-                        .foregroundStyle(Palette.color(for: status))
-                        .accessibilityLabel(statusText)
                     Text(place.name)
                         .font(.headline)
                         .lineLimit(1)
@@ -56,9 +55,10 @@ struct PlaceHeader: View {
             Spacer(minLength: 4)
 
             VStack(alignment: .trailing, spacing: 2) {
-                Text(Formatting.time(instant, in: tz, style: style))
+                Text(timeText)
                     .font(.title3.weight(.semibold).monospacedDigit())
                     .contentTransition(.numericText())
+                    .animation(.snappy, value: timeText)
                 HStack(spacing: 4) {
                     if dayOffset != 0 { DayBadge(offset: dayOffset) }
                     Text(Formatting.shortDate(instant, in: tz))
@@ -85,6 +85,36 @@ struct PlaceHeader: View {
             }
         }
         .padding(.horizontal, 12)
+    }
+
+    private var timeText: String { Formatting.time(instant, in: tz, style: style) }
+
+    /// Country flag in a bubble tinted by availability, with a status badge that bounces
+    /// when the person starts or stops working.
+    private var avatar: some View {
+        ZStack(alignment: .bottomTrailing) {
+            Circle()
+                .fill(Palette.color(for: status).opacity(0.18))
+                .frame(width: 36, height: 36)
+                .overlay {
+                    if let flag = CountryFlag.emoji(for: place.countryCode) {
+                        Text(verbatim: flag).font(.system(size: 20))
+                    } else {
+                        Image(systemName: "globe").foregroundStyle(.secondary)
+                    }
+                }
+            Image(systemName: Palette.symbol(for: status))
+                .font(.system(size: 8, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 16, height: 16)
+                .background(Palette.color(for: status), in: Circle())
+                .contentTransition(.symbolEffect(.replace))
+                .symbolEffect(.bounce, value: status)
+                .offset(x: 3, y: 3)
+        }
+        .animation(.snappy, value: status)
+        .accessibilityElement()
+        .accessibilityLabel(statusText)
     }
 
     private var statusText: Text {

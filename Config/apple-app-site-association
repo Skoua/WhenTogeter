@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.app.whentogether"],
+        "appIDs": ["TEAMID.com.skoua.whentogether"],
         "components": [
           { "/": "/s", "comment": "Share links: cities + instant" }
         ]

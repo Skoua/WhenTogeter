@@ -135,14 +135,18 @@ struct TimelineBoard: View {
                 let y = CGFloat(index) * rowH + headerH
                 let rowRect = CGRect(x: 0, y: y, width: size.width, height: stripH)
                 context.drawLayer { layer in
-                    layer.clip(to: Path(roundedRect: rowRect, cornerRadius: 10))
+                    layer.clip(to: Path(roundedRect: rowRect, cornerRadius: 12))
+                    var sun = layer.resolve(Image(systemName: "sun.max.fill"))
+                    sun.shading = .color(Palette.sun)
+                    var moon = layer.resolve(Image(systemName: "moon.stars.fill"))
+                    moon.shading = .color(Palette.moon)
                     for cell in cells {
                         let x0 = x(cell.start), x1 = x(cell.end)
                         guard x1 >= 0, x0 <= size.width else { continue }
                         let rect = CGRect(x: x0, y: y, width: x1 - x0, height: stripH)
-                        layer.fill(Path(rect), with: .color(Palette.background(for: cell.phase)))
+                        layer.fill(Path(rect), with: .color(Palette.background(forHour: cell.hour)))
                         layer.fill(Path(CGRect(x: x0, y: y, width: 0.5, height: stripH)),
-                                   with: .color(Palette.foreground(for: cell.phase).opacity(0.12)))
+                                   with: .color(Palette.foreground(forHour: cell.hour).opacity(0.12)))
                         for span in cell.workingSpans {
                             let sx0 = x(span.start), sx1 = x(span.end)
                             layer.fill(Path(CGRect(x: sx0, y: y + stripH - 5, width: sx1 - sx0, height: 5)),
@@ -152,9 +156,14 @@ struct TimelineBoard: View {
                             layer.fill(Path(CGRect(x: x0, y: y, width: 2, height: stripH)), with: .color(Palette.dayDivider))
                         }
                         let text = Text(cell.label)
-                            .font(.system(size: cell.isStartOfDay ? 11 : 13, weight: cell.isStartOfDay ? .bold : .medium).monospacedDigit())
-                            .foregroundStyle(cell.isStartOfDay ? Palette.dayDivider : Palette.foreground(for: cell.phase))
+                            .font(.system(size: cell.isStartOfDay ? 11 : 13, weight: cell.isStartOfDay ? .bold : .medium, design: .rounded).monospacedDigit())
+                            .foregroundStyle(cell.isStartOfDay ? Palette.dayDivider : Palette.foreground(forHour: cell.hour))
                         layer.draw(text, at: CGPoint(x: (x0 + x1) / 2, y: y + stripH / 2 - 2), anchor: .center)
+                        // A little sun at noon and a moon at midnight.
+                        if cell.hour == 12 || cell.isStartOfDay {
+                            let icon = CGRect(x: x1 - 13, y: y + 3, width: 10, height: 10)
+                            layer.draw(cell.hour == 12 ? sun : moon, in: icon)
+                        }
                     }
                     if showsNowMarker {
                         let nx = x(now)
@@ -185,6 +194,7 @@ struct TimelineBoard: View {
             let cx = size.width / 2
             context.fill(Path(roundedRect: CGRect(x: cx - 1.5, y: top - 6, width: 3, height: bottom - top + 12), cornerRadius: 1.5),
                          with: .color(.accentColor))
+            context.fill(Path(ellipseIn: CGRect(x: cx - 7, y: top - 13, width: 14, height: 14)), with: .color(.white))
             context.fill(Path(ellipseIn: CGRect(x: cx - 5, y: top - 11, width: 10, height: 10)), with: .color(.accentColor))
         }
         .frame(width: width, height: totalHeight)

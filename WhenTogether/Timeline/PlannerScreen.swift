@@ -173,6 +173,7 @@ struct PlannerScreen: View {
     private var emptyState: some View {
         ContentUnavailableView {
             Label("No places yet", systemImage: "globe.europe.africa")
+                .symbolEffect(.pulse)
         } description: {
             Text("Add the cities of the people you work with, then slide the timeline to find a time that suits everyone.")
         } actions: {
@@ -298,6 +299,7 @@ struct OverlapSummary: View {
         let start = ZoneMath.startOfDay(containing: day, in: tz)
         let end = ZoneMath.startOfNextDay(after: day, in: tz)
         let intervals = places.count > 1 ? OverlapCalculator.overlap(for: places, from: start, to: end) : []
+        let everyoneFree = intervals.contains { $0.start <= day && day < $0.end }
 
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
@@ -308,7 +310,18 @@ struct OverlapSummary: View {
                     Label("No common working hours this day", systemImage: "moon.zzz")
                         .foregroundStyle(.secondary)
                 } else {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.overlap)
+                    if everyoneFree {
+                        Label("Everyone's free!", systemImage: "sparkles")
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Palette.overlap, in: Capsule())
+                            .symbolEffect(.bounce, value: everyoneFree)
+                            .transition(.scale.combined(with: .opacity))
+                    } else {
+                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.overlap)
+                    }
                     ForEach(intervals, id: \.start) { interval in
                         Button {
                             onSelect(interval.start)
@@ -325,8 +338,10 @@ struct OverlapSummary: View {
             }
             .font(.caption)
             .padding(.horizontal, 12)
+            .animation(.spring(duration: 0.35, bounce: 0.4), value: everyoneFree)
         }
         .frame(height: 34)
+        .sensoryFeedback(.success, trigger: everyoneFree) { old, new in !old && new }
     }
 }
 

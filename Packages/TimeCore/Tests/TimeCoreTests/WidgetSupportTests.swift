@@ -71,3 +71,14 @@ struct WidgetSupportTests {
         #expect(ClockFormatting.hourLabel(LocalTime(hour: 5, minute: 45), style: .twentyFourHour) == "05:45")
     }
 }
+
+@Suite("Country flags")
+struct CountryFlagTests {
+    @Test func flags() {
+        #expect(CountryFlag.emoji(for: "FR") == "🇫🇷")
+        #expect(CountryFlag.emoji(for: "us") == "🇺🇸")
+        #expect(CountryFlag.emoji(for: "") == nil)
+        #expect(CountryFlag.emoji(for: "FRA") == nil)
+        #expect(CountryFlag.emoji(for: "X1") == nil)
+    }
+}

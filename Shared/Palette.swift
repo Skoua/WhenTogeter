@@ -12,6 +12,24 @@ enum Palette {
     static let asleep = Color(light: 0x7A83A8, dark: 0x8C95BA)
     static let overlap = Color(light: 0x2FA55A, dark: 0x40C46E)
     static let dayDivider = Color(light: 0xE5484D, dark: 0xFF6369)
+    static let dawn = Color(light: 0xFFDCC4, dark: 0x5A3B34)
+    static let dusk = Color(light: 0xDDD4F6, dark: 0x352C56)
+    static let sun = Color(light: 0xF2A516, dark: 0xF7C04A)
+    static let moon = Color(light: 0xE6EAFF, dark: 0xB8C2F0)
+
+    /// Background of an hour cell: sunrise peach, warm day, lavender dusk, deep-blue night.
+    static func background(forHour hour: Int) -> Color {
+        switch hour {
+        case 8..<18: day
+        case 6..<8: dawn
+        case 18..<22: dusk
+        default: night
+        }
+    }
+
+    static func foreground(forHour hour: Int) -> Color {
+        foreground(for: DayPhase(hour: hour))
+    }
 
     static func background(for phase: DayPhase) -> Color {
         switch phase {

@@ -4,7 +4,7 @@ import TimeCore
 /// Storage shared between the app and the widget extension (App Group).
 enum AppGroup {
     /// Must match the App Group declared in both targets' entitlements.
-    static let identifier = "group.app.whentogether"
+    static let identifier = "group.com.skoua.whentogether"
 
     static var defaults: UserDefaults {
         UserDefaults(suiteName: identifier) ?? .standard

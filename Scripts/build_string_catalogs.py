@@ -55,6 +55,7 @@ FR = {
     "Done": "OK",
     "Duration": "Durée",
     "Edit": "Modifier",
+    "Everyone's free!": "Tout le monde est dispo !",
     "End": "Fin",
     "Free version: %lld/%lld places used.": "Version gratuite : %lld/%lld lieux utilisés.",
     "Go": "Aller",

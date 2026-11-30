@@ -107,7 +107,7 @@ Prérequis : **Xcode 16 ou plus récent** (SDK iOS 18, Swift 6).
 2. Cibles **WhenTogether** et **WhenTogetherWidgetExtension** → *Signing & Capabilities* :
    choisir votre **Team** (les capacités iCloud/App Group exigent une équipe, même pour le
    simulateur).
-3. Si vous changez les identifiants (recommandé), voir [Configuration](#configuration).
+3. Les identifiants (`com.skoua.whentogether`…) sont listés dans [Configuration](#configuration) ; les capacités App Group et iCloud se créent depuis *Signing & Capabilities*.
 4. Lancer le schéma **WhenTogether** sur un simulateur iOS 18. `⌘U` lance les tests de TimeCore.
 
 Liens de test (simulateur) :
@@ -119,14 +119,14 @@ xcrun simctl openurl booted "whentogether://pro"
 
 ## Configuration
 
-Identifiants par défaut (à remplacer par les vôtres, partout à la fois) :
+Identifiants du projet (à changer partout à la fois si besoin) :
 
 | Élément | Valeur | Où |
 |---|---|---|
-| Bundle id app | `app.whentogether` | réglages de build de la cible app |
-| Bundle id widget | `app.whentogether.widgets` | cible widget (doit commencer par celui de l'app) |
-| App Group | `group.app.whentogether` | `Config/*.entitlements` + `Shared/AppGroup.swift` |
-| Conteneur iCloud | `iCloud.app.whentogether` | `Config/WhenTogether.entitlements` |
+| Bundle id app | `com.skoua.whentogether` | réglages de build de la cible app |
+| Bundle id widget | `com.skoua.whentogether.widgets` | cible widget (doit commencer par celui de l'app) |
+| App Group | `group.com.skoua.whentogether` | `Config/*.entitlements` + `Shared/AppGroup.swift` |
+| Conteneur iCloud | `iCloud.com.skoua.whentogether` | `Config/WhenTogether.entitlements` |
 | Domaine des liens | `whentogether.app` | entitlements (associated domains) + `ShareLinkCodec.universalHost` |
 
 ### App Groups
@@ -249,6 +249,12 @@ alignées sur le même instant, quel que soit le fuseau (+5:45 compris), sur ±4
 (23 cellules un jour de 23 h). `StripCache` mémorise le calcul par tranches de 6 h. Toucher la
 frise y saute ; « Aller à une date » et les flèches changent de jour ; un retour haptique marque
 chaque quart d'heure.
+
+**Ton visuel.** Ludique mais sobre : typo arrondie, drapeau du pays dans une bulle teintée selon
+la disponibilité (badge travail/éveillé/nuit qui rebondit quand il change), aube pêche et
+crépuscule lavande dans la frise, petit soleil à midi et lune à minuit, chiffres qui défilent,
+et une pastille « Tout le monde est dispo ! » (avec retour haptique) quand le curseur entre dans
+le chevauchement.
 
 **Pas de 15 min.** Tous les décalages UTC en usage sont des multiples de 15 min : arrondir
 l'instant absolu au quart d'heure tombe sur un quart d'heure dans toutes les zones (testé).

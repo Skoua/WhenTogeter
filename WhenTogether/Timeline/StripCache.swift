@@ -6,6 +6,8 @@ struct StripCell: Sendable {
     var start: Date
     var end: Date
     var label: String
+    /// Local hour at the start of the cell.
+    var hour: Int
     var phase: DayPhase
     var isStartOfDay: Bool
     /// Sub-intervals of the cell during which the place is in working hours.
@@ -97,7 +99,7 @@ final class StripCache {
                     ? Formatting.dayMonth(cell.start, in: tz)
                     : ClockFormatting.hourLabel(cell.localStart, style: style)
                 return StripCell(
-                    start: cell.start, end: cell.end, label: label, phase: cell.phase,
+                    start: cell.start, end: cell.end, label: label, hour: cell.localStart.hour, phase: cell.phase,
                     isStartOfDay: cell.isStartOfDay, workingSpans: spans
                 )
             }

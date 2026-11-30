@@ -25,6 +25,7 @@ struct RootView: View {
 
     var body: some View {
         PlannerScreen()
+            .fontDesign(.rounded)
             .preferredColorScheme(appearance.colorScheme)
             .onOpenURL { model.handle(url: $0) }
             .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
