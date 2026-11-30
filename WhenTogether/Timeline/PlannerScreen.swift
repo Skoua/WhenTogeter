@@ -39,7 +39,7 @@ struct PlannerScreen: View {
                     if let preview = model.sharedPreview {
                         SharedPreviewBanner(
                             count: preview.cities.count,
-                            onSave: savePreview,
+                            onSave: { savePreview() },
                             onClose: { model.sharedPreview = nil; model.goToNow() }
                         )
                     }
@@ -60,8 +60,8 @@ struct PlannerScreen: View {
                             instant: instant,
                             style: style,
                             onEdit: { _ in model.sheet = .managePlaces },
-                            onMakeReference: makeReference,
-                            onDelete: delete,
+                            onMakeReference: { makeReference($0) },
+                            onDelete: { delete($0) },
                             isPreview: model.sharedPreview != nil
                         )
                     }

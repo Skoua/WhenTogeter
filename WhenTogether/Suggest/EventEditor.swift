@@ -43,7 +43,8 @@ struct EventEditor: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: EKEventEditViewController, context: Context) {}
 
-    final class Coordinator: NSObject, EKEventEditViewDelegate {
+    @MainActor
+    final class Coordinator: NSObject, @preconcurrency EKEventEditViewDelegate {
         let onFinish: @MainActor () -> Void
 
         init(onFinish: @escaping @MainActor () -> Void) {
@@ -51,9 +52,7 @@ struct EventEditor: UIViewControllerRepresentable {
         }
 
         func eventEditViewController(_ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction) {
-            MainActor.assumeIsolated {
-                onFinish()
-            }
+            onFinish()
         }
     }
 }

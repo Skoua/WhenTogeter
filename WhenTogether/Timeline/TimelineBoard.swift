@@ -117,7 +117,7 @@ struct TimelineBoard: View {
         let overlap = cache.overlap(for: places, from: visibleStart, to: visibleEnd)
         let rangeStart = model.rangeStart
         let offset = offsetX
-        let pph = self.pph
+        let scale = self.pph
         let now = Date()
         let showsNowMarker = !model.followsNow
 
@@ -127,7 +127,7 @@ struct TimelineBoard: View {
 
         return Canvas { context, size in
             func x(_ d: Date) -> CGFloat {
-                CGFloat(d.timeIntervalSince(rangeStart) / 3600) * pph - offset
+                CGFloat(d.timeIntervalSince(rangeStart) / 3600) * scale - offset
             }
 
             // Rows

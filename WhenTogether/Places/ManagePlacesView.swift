@@ -88,6 +88,7 @@ struct EditPlaceView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @AppStorage(SharedKeys.clockPreference, store: AppGroup.defaults) private var clockPreference: ClockPreference = .system
+    @State private var pendingDeletion = false
 
     var body: some View {
         Form {
@@ -103,13 +104,17 @@ struct EditPlaceView: View {
             }
             Section {
                 Button("Delete this place", role: .destructive) {
-                    PlaceActions.delete(record, in: context)
+                    // Pop first: the view must not read a deleted model while animating out.
+                    pendingDeletion = true
                     dismiss()
                 }
             }
         }
         .navigationTitle(record.displayName)
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear {
+            if pendingDeletion { PlaceActions.delete(record, in: context) }
+        }
     }
 }
 
