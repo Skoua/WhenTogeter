@@ -1,0 +1,176 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld/%lld at work": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld au travail"
+          }
+        }
+      }
+    },
+    "Add places in WhenTogether": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des lieux dans WhenTogether"
+          }
+        }
+      }
+    },
+    "At work": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au travail"
+          }
+        }
+      }
+    },
+    "Awake": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éveillé"
+          }
+        }
+      }
+    },
+    "Back to now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir à maintenant"
+          }
+        }
+      }
+    },
+    "Clocks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horloges"
+          }
+        }
+      }
+    },
+    "Hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heures"
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuit"
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenant"
+          }
+        }
+      }
+    },
+    "One hour earlier": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une heure plus tôt"
+          }
+        }
+      }
+    },
+    "One hour later": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une heure plus tard"
+          }
+        }
+      }
+    },
+    "Planner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificateur"
+          }
+        }
+      }
+    },
+    "Shift widget time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décaler l’heure du widget"
+          }
+        }
+      }
+    },
+    "The current time of your places and who is at work.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’heure actuelle de vos lieux et qui est au travail."
+          }
+        }
+      }
+    },
+    "Unlock medium and large widgets in the app.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquez les widgets moyen et grand dans l’app."
+          }
+        }
+      }
+    },
+    "WhenTogether Pro": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WhenTogether Pro"
+          }
+        }
+      }
+    },
+    "Who is at work, and move an hour forward or back. Requires WhenTogether Pro.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui est au travail, et avancez ou reculez d’une heure. Nécessite WhenTogether Pro."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

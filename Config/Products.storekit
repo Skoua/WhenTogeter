@@ -1,0 +1,81 @@
+{
+  "identifier" : "5D2C7E31",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "8.99",
+      "familyShareable" : true,
+      "internalID" : "6739000001",
+      "localizations" : [
+        {
+          "description" : "Unlock WhenTogether Pro forever: unlimited places, slot suggestions, share links and all widgets.",
+          "displayName" : "WhenTogether Pro (lifetime)",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Débloque WhenTogether Pro à vie : lieux illimités, suggestions de créneaux, liens de partage et tous les widgets.",
+          "displayName" : "WhenTogether Pro (à vie)",
+          "locale" : "fr"
+        }
+      ],
+      "productID" : "whentogether.pro.lifetime",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "fr_FR",
+    "_storefront" : "FRA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21590001",
+      "localizations" : [
+
+      ],
+      "name" : "WhenTogether Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "7.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "6739000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "WhenTogether Pro, renewed every year.",
+              "displayName" : "WhenTogether Pro (yearly)",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "WhenTogether Pro, renouvelé chaque année.",
+              "displayName" : "WhenTogether Pro (annuel)",
+              "locale" : "fr"
+            }
+          ],
+          "productID" : "whentogether.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Yearly",
+          "subscriptionGroupID" : "21590001",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

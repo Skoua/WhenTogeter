@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.app.whentogether"],
+        "components": [
+          { "/": "/s", "comment": "Share links: cities + instant" }
+        ]
+      }
+    ]
+  }
+}
